@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Unwrapped · your year in music</title>
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <main id="app">
+      <!-- 1. Upload -->
+      <section id="upload" class="screen">
+        <div class="panel">
+          <h1 class="logo">Unwrapped<span class="logo-dot">.</span></h1>
+          <p class="tagline">Your year in music, straight from your Apple Music library.</p>
+
+          <label id="dropzone" class="dropzone" tabindex="0">
+            <input id="file" type="file" accept=".xml,text/xml,application/xml" hidden />
+            <span class="dz-icon">♫</span>
+            <strong>Drop your <code>Library.xml</code> here</strong>
+            <span>or click to choose a file</span>
+          </label>
+
+          <details class="how">
+            <summary>How do I get my library file?</summary>
+            <ol>
+              <li>Open the <b>Music</b> app on your Mac (or iTunes on Windows).</li>
+              <li>Choose <b>File → Library → Export Library…</b></li>
+              <li>Save the <code>.xml</code> file and drop it above.</li>
+            </ol>
+          </details>
+
+          <p class="privacy">🔒 Your file is read and parsed <b>entirely in this browser</b>. It is never uploaded anywhere.</p>
+
+          <label class="toggle">
+            <input id="art-toggle" type="checkbox" checked />
+            <span>Fetch album artwork from Apple’s iTunes Search (sends only album &amp; artist names)</span>
+          </label>
+
+          <button id="demo" class="link-btn" hidden>Use the sample library (dev only)</button>
+          <p id="status" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <!-- 2. Parsed: pick a year -->
+      <section id="ready" class="screen" hidden>
+        <div class="panel">
+          <p class="kicker">Library loaded</p>
+          <h2 id="ready-title" class="ready-title"></h2>
+          <div id="ready-stats" class="ready-stats"></div>
+          <label class="year-pick">
+            <span>Year</span>
+            <select id="year"></select>
+          </label>
+          <button id="start" class="cta">Unwrap my year ▶</button>
+          <div class="row-btns">
+            <button id="download" class="link-btn">⬇ Download parsed JSON</button>
+            <button id="other" class="link-btn">Use a different file</button>
+          </div>
+          <p id="art-status" class="status"></p>
+        </div>
+      </section>
+
+      <!-- 3. The story -->
+      <section id="story" class="story-screen" hidden></section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
